@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css_files/homepage.css" />
+  </head>
+  <body>
+    <div class="main_box">
+      <div class="heading_box">Welcome to Adypu</div>
+      <div class="box_container">
+        <div class="name_section">
+          <button onclick="background('student')" class="name" id="student">Student</button>
+          <button onclick="background('teacher')" class="name" id="teacher">Teacher</button>
+          <button onclick="background('admin')" class="name" id="admin">Admin</button>
+          
+        </div>
+        <form action="/student" method="post" id="form">
+
+          <input type="email" name="username" placeholder="Enter your email" id="username" required>
+          <input type="password" name="password" placeholder="Enter your password" id="password" required>
+          <button type="submit" class="login-btn">Login</button>
+           <!-- <input type="submit" value="Login"> -->
+        </form>
+      </div>
+    </div>
+    <%if(error){%>
+      <script>alert("invalid username or password")</script>
+    <% } %>
+  </body>
+</html>
+<script src="../js_files/homepage.js"></script>

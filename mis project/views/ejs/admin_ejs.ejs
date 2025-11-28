@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/adminpage.css" />
+  </head>
+  <body>
+    <div class="main">
+      <div class="sidebar">
+        <div class="profile">
+          <div class="image"></div>
+          <div class="name"><%=data.name%></div>
+        </div>
+        <div class="options">
+          <button class="btn" onclick="showprofile()">Profile</button>
+          <button class="btn" onclick="showMarks()">Show Marks</button>
+          <button class="btn" onclick="updateMarks()">Result Decleration</button>
+          <button class="btn" onclick="viewtimetable()">Time Table</button>
+          <button class="btn" onclick="notifications()">Notifications</button>
+        </div>
+      </div>
+      <div class="content" id="content">
+
+        <!-- from here different section starts  -->
+         
+        <!-- profile section -->
+        <div class="inside_content" id="profile_content">
+          <h1>Admin's Profile</h1>
+          <div id="inside_profile">
+          <div class="p_image"></div>
+          <div class="p_name"><%=data.name%></div>
+            <div class="table">
+              <table>
+                <tr>
+                  <td class="left_data">Name :-</td>
+                  <td class="right_data"><%=data.name%></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- results section -->
+          <div class="inside_content" id="result_content">
+            <h1>Result Section</h1>
+            <form action="/admin/updateResult" method="post">
+              <button type="submit">Declear result</button>
+            </form>
+          </div>
+        
+
+        <!-- show marks section -->
+        <div class="inside_content" id="showmarks_content">
+          <h1>Student Marks</h1>
+          <div class="marks_table">
+            <table>
+              <tr class="marks_heading">
+                <th >Student</th>
+                <th >MM</th>
+                <th >IJ</th>
+                <th >DAA</th>
+                <th >SOA</th>
+                <th >SED</th>
+              </tr>
+              <% stud_data.forEach((elem)=>{ %>
+                <tr>
+                  <td><%=elem.name %></td>
+                  <td><%=elem.marks.mm %></td>
+                  <td><%=elem.marks.ij %></td>
+                  <td><%=elem.marks.daa %></td>
+                  <td><%=elem.marks.soa %></td>
+                  <td><%=elem.marks.sed %></td>
+                </tr>
+              <% }) %>
+              </table>
+          </div>
+        
+        </div>
+
+        <!-- timetable section -->
+        <div class="inside_content" id="timetable_content">
+          <h1>Not Available</h1>
+        </div>
+
+
+        <div class="inside_content" id="notification_content">
+          <h1>Notifications</h1>
+          <form action="/updateNotification" method="post">
+            <textarea name="incoming_notification" rows="10" id="notification_box" ></textarea><br>
+            <button type="submit" id="notifi_send_btn">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <% if(result){%>
+      <script>alert("Result Decleared")</script>
+    <% } %>
+      
+  </body>
+</html>
+<script src="../js/adminpage.js"></script>

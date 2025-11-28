@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css_files/teacherspage.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="icon">icon h ye</div>
+      <div class="details">Welcome <%= teacherdata.name %></div>
+    </div>
+    <div class="main_container">
+      <div class="sidebar">
+        <div class="buttons">
+          <button class="sidebtn" id="u_marks" onclick="update_marks()">Update Marks</button>
+          <button class="sidebtn" id="s_marks" onclick="show_marks()">Show Marks</button>
+          <button class="sidebtn" id="timetable">TimeTable</button>
+        </div>
+      </div><div class="content" id="teachers_profile">
+        ye teacher ka h
+      </div>
+      <div class="content" id="update_marks_block">
+        <div>
+          <form action="/teacher/update-marks/<%=teacherdata.subject%>" method="post">
+          <div class="table_container">
+            <table>
+              <tr>
+                <th>Name</th>
+                <th>Marks</th>
+       
+              <% studentdata.forEach((elem)=>{%>
+                <tr>
+                  <td><%=elem.name%></td>
+                  
+                  <td><input type="number" name="marks" id="marks"></td>
+                </tr>
+                <%}) %>
+              
+            </table>
+          </div>
+          <button type="submit">Save</button>
+        </form>
+      </div>
+      </div>
+      <div class="content" id="show_marks_block">
+        <div>
+          <div class="table_container">
+            <table id="marks_table">
+              <tr>
+                <th>Name</th>
+                <th>Marks</th>
+              </tr>
+                <!-- <%# studentdata.forEach((elem)=>{%>
+                  <tr>
+                    <td><%#=elem.name%></td>
+                    
+                    <td><%#=elem.marks %></td>
+                  </tr>
+                  <%# }) %> -->
+              
+            </table>
+          </div>
+        
+      </div>
+      </div>
+      
+    </div>
+
+    <%=error %>
+    </body>
+    </html>
+    <script src="../js_files/teacherpage.js"></script>

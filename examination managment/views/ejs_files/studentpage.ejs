@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css_files/studentpage.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="icon">icon h ye</div>
+      <div class="details"><%=data.name%></div>
+    </div>
+    <div class="main_container">
+      <div class="sidebar">
+        <div class="buttons">
+          <button class="sidebtn" id="marks" onclick="show_marks()">Marks</button>
+          <button class="sidebtn" id="timetable">TimeTable</button>
+          <button class="sidebtn" id="Result">Result</button>
+        </div>
+      </div>
+      <div class="content" id="profile_block">
+        <div class="profile">
+          <div class="profile_photo"></div>
+          <div class="stud_name"><%= data.name %></div>
+          <div class="urn"><%= data.urn %></div>
+        </div>
+        <div class="details">
+          <div class="details_row">
+            <div>Fathers Name: <%= data.father_name %></div>
+            <div>Mothers Name: <%= data.mother_name %></div>
+          </div>
+          <div class="details_row">
+            <div>Email : guarav.kumar@adypu.edu.in</div>
+            <div>Contact : 8435265005</div>
+          </div>
+          <div class="details_row">
+            <div>Distric : Pune</div>
+            <div>State : Maharastra</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content" id="marks_block">
+      <table>
+        <tr>
+          <th>Subject</th>
+          <th>Marks</th>
+        </tr>
+        <tr>
+          <td>Micro Controller</td>
+          <td><%=data.marks.mm %></td>
+        </tr>
+        <tr>
+          <td>Design And Analysis Of Algorithm</td>
+          <td><%=data.marks.daa %></td>
+        </tr>
+        <tr>
+          <td>System Oriented Architecture</td>
+          <td><%=data.marks.soa %></td>
+        </tr>
+        <tr>
+          <td>Introduction To Java</td>
+          <td><%=data.marks.ij %></td>
+        </tr>
+        <tr>
+          <td>Software Desin</td>
+          <td><%= data.marks.sed %></td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>
+<script src="../js_files/studentpage.js"></script>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/studentpage.css" />
+  </head>
+  <body>
+    <div class="main">
+      <div class="sidebar">
+        <div class="profile">
+          <div class="image"></div>
+          <div class="name"><%=data.name%></div>
+        </div>
+        <div class="options">
+          <button class="btn" onclick="showProfile()">Profile</button>
+          <button class="btn" onclick="viewMarks()">Marks</button>
+          <button class="btn" onclick="viewResult()">Result</button>
+          <button class="btn" onclick="viewTimetable()">Time Table</button>
+          <div class="btn" id="notification_btn_div">
+            <button
+              class="btn"
+              onclick="viewnotification()"
+              style="width: 100%"
+            >
+              Notifications
+            </button>
+            <% if(data.notification){ %>
+            <div class="notification_count"><%=data.notification %></div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <div class="content" id="content">
+        <!-- from here different section starts  -->
+
+        <!-- profile section -->
+        <div class="inside_content" id="profile_content">
+          <h1>Student's Profile</h1>
+          <div id="inside_profile">
+            <div class="p_image"></div>
+            <div class="p_name"><%=data.name%></div>
+            <div class="table">
+              <table>
+                <tr>
+                  <td class="left_data">Name :-</td>
+                  <td class="right_data"><%=data.name%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">URN :-</td>
+                  <td class="right_data"><%=data.urn%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Course :-</td>
+                  <td class="right_data"><%=data.course%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Semester :-</td>
+                  <td class="right_data"><%=data.semester%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Fathers Name :-</td>
+                  <td class="right_data"><%=data.father_name%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Mother's Name :-</td>
+                  <td class="right_data"><%=data.mother_name%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Dob :-</td>
+                  <td class="right_data"><%=data.dob%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Mobile No. :-</td>
+                  <td class="right_data"><%=data.mobile_no%></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- marks section -->
+        <div class="inside_content" id="marks_content">
+          <h1>Your Marks</h1>
+          <div class="marks_table">
+            <table>
+              <tr class="marks_heading">
+                <th class="h_left">Subject</th>
+                <th class="h_right">Marks</th>
+              </tr>
+              <tr>
+                <td>Introduction to Java</td>
+                <td><%=data.marks.ij %></td>
+              </tr>
+              <tr>
+                <td>Microprocesser and Microcontroller</td>
+                <td><%=data.marks.mm %></td>
+              </tr>
+              <tr>
+                <td>Software Oriented Archtecture</td>
+                <td><%=data.marks.soa %></td>
+              </tr>
+              <tr>
+                <td>Design And Analysis of Algorithm</td>
+                <td><%=data.marks.daa %></td>
+              </tr>
+              <tr>
+                <td>Software Engineering And Design</td>
+                <td><%=data.marks.sed %></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- result section -->
+        <div class="inside_content" id="result_content">
+          <h1 class="head">Not Declared</h1>
+          <div class="resulttable">
+            <h1 style="text-align: center">Ajeenkya Dy Patil University</h1>
+            <div class="resultprofile">
+              <div class="resultdetails">
+                Name: <%=data.name %> <br />
+                Urn : <%=data.urn %> <br />
+                Course : <%=data.course %> <br />
+                Semester : <%=data.semester %>
+              </div>
+              <div class="resultprofile_image">`</div>
+            </div>
+            <% function grade(marks){ if(90<=marks){ return "A"} else
+            if(80<=marks && marks<90){ return "B" } else if(70<=marks&&
+            marks<80){ return "C" } else if(60<=marks&& marks<70){ return "D" }
+            else if(50<=marks && marks<60){ return "E" } else{ return "F" } } %>
+            <% let
+            score=data.marks.ij+data.marks.daa+data.marks.soa+data.marks.sed+data.marks.mm;
+            let percent=(score/500)*100; %>
+
+            <div class="marks_table" id="marks_table">
+              <table>
+                <tr class="marks_heading">
+                  <th>Subjects</th>
+                  <th>Marks</th>
+                  <th>Grade</th>
+                </tr>
+                <tr>
+                  <td>Introduction to Java</td>
+                  <td><%= data.marks.ij %></td>
+                  <td><%= grade(data.marks.ij)%></td>
+                </tr>
+                <tr>
+                  <td>Microprocesser and Microcontroller</td>
+                  <td><%=data.marks.mm %></td>
+                  <td><%= grade(data.marks.mm)%></td>
+                </tr>
+                <tr>
+                  <td>Software Oriented Archtecture</td>
+                  <td><%=data.marks.soa %></td>
+                  <td><%= grade(data.marks.soa)%></td>
+                </tr>
+                <tr>
+                  <td>Design And Analysis of Algorithm</td>
+                  <td><%=data.marks.daa %></td>
+                  <td><%= grade(data.marks.daa)%></td>
+                </tr>
+                <tr>
+                  <td>Software Engineering And Design</td>
+                  <td><%=data.marks.sed %></td>
+                  <td><%= grade(data.marks.sed)%></td>
+                </tr>
+              </table>
+            </div>
+            <div class="score_marks_table">
+              <table>
+                <tr>
+                  <td>Full marks</td>
+                  <td>500</td>
+                </tr>
+                <tr>
+                  <td>Marks Obtained</td>
+                  <td><%=score %></td>
+                </tr>
+                <tr>
+                  <td>Percentage</td>
+                  <td><%=percent %></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <button class="result_download_btn">Download</button>
+        </div>
+
+        <!-- timetable section -->
+        <div class="inside_content" id="timetable_content">
+          <h1>Not Available</h1>
+        </div>
+        <div class="inside_content" id="notification_content">
+          <div class="marks_table" id="notification">
+            <table id="notification_table"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+<script src="../js/studentpage.js"></script>

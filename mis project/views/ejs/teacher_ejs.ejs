@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/teacherpage.css" />
+  </head>
+  <body>
+    <div class="main">
+      <div class="sidebar">
+        <div class="profile">
+          <div class="image"></div>
+          <div class="name"><%=data.name%></div>
+        </div>
+        <div class="options">
+          <button class="btn" onclick="showprofile()">Profile</button>
+          <button class="btn" onclick="updateMarks()">Update Marks</button>
+          <button class="btn" onclick="showMarks()">Show Marks</button>
+          <button class="btn" onclick="viewtimetable()">Time Table</button>
+        </div>
+      </div>
+      <div class="content" id="content">
+
+        <!-- from here different section starts  -->
+         
+        <!-- profile section -->
+        <div class="inside_content" id="profile_content">
+          <h1>Teachers's Profile</h1>
+          <div id="inside_profile">
+          <div class="p_image"></div>
+          <div class="p_name"><%=data.name%></div>
+            <div class="table">
+              <table>
+                <tr>
+                  <td class="left_data">Name :-</td>
+                  <td class="right_data"><%=data.name%></td>
+                </tr>
+                 <tr>
+                  <td class="left_data">Alloted Subject :-</td>
+                  <td class="right_data"><%=data.subject%></td>
+                </tr>
+                <!--
+                <tr>
+                  <td class="left_data">Course :-</td>
+                  <td class="right_data"><%=data.course%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Semester :-</td>
+                  <td class="right_data"><%=data.semester%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Fathers Name :-</td>
+                  <td class="right_data"><%=data.father_name%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Mother's Name :-</td>
+                  <td class="right_data"><%=data.mother_name%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Dob :-</td>
+                  <td class="right_data"><%=data.dob%></td>
+                </tr>
+                <tr>
+                  <td class="left_data">Mobile No. :-</td>
+                  <td class="right_data"><%=data.mobile_no%></td>
+                </tr> -->
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- marks section -->
+          <div class="inside_content" id="marks_content">
+            <h1>Student Marks</h1>
+            <form action="/teacher/updatemarks" method="post">
+            <div class="marks_table">
+              <table>
+                <tr class="marks_heading">
+                  <th class="h_left">Student</th>
+                  <th class="h_right">Marks</th>
+                </tr>
+                <% stud_data.forEach((elem)=>{ %>
+                  <tr>
+                    <td><%=elem.name %></td>
+                    <td><input type="number" name="marks"></td>
+                  </tr>
+                <% }) %>
+                
+              </table>
+            </div>
+            <button type="submit">Update</button>
+            </form>
+
+  
+          </div>
+        
+
+        <!-- result section -->
+        <div class="inside_content" id="showmarks_content">
+          <h1>Student Marks</h1>
+          <div class="marks_table">
+            <table  class="s_marks_table">
+              <tr class="marks_heading">
+                <th class="h_left">Student</th>
+                <th class="h_right">Marks</th>
+              </tr>
+            </table>  
+          </div>
+        
+        </div>
+
+        <!-- timetable section -->
+        <div class="inside_content" id="timetable_content"><h1>Not Available</h1></div>
+      </div>
+    </div>
+    <% if(m_update){ %>
+      <script>alert("Updated Successfully")</script>
+    <% } %>
+  </body>
+</html>
+<script src="../js/teacherpage.js"></script>

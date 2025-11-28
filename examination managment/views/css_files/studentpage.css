@@ -1,0 +1,80 @@
+
+*{
+    margin: 0px;
+    padding: 0px;
+}
+.navbar{
+    height: 10vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: yellow;
+}
+/* .icon{
+    float: left;
+} */
+.details{
+    /* float: right;
+    border: 2px solid; */
+    font-size: 1.5rem;
+}
+.main_container{
+    width: 100%;
+    height: 90vh;
+    display: flex;
+
+}
+.sidebar{
+    width: 20%;
+    height: 100%;
+    background-color: gray;
+    padding: 0% 2% ;
+}
+.buttons{
+    display: flex;
+    flex-direction: column;
+    height: 50%;
+    justify-content: space-evenly;
+}
+.sidebtn{
+    font-size: 30px;
+}
+.content{
+    width: 80%;
+    height: 100%;
+    /* border: 2px solid; */
+    background-color: rgb(255, 0, 0);
+}
+#marks_block{
+    display: none;
+}
+/* #profile_block{
+    display: none;
+} */
+.profile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0px 60px 0px;
+}
+.profile_photo{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: blue;
+}
+.details_row{
+    display: flex;
+    justify-content: space-evenly;
+    margin-bottom: 50px;
+    
+}
+.marks{
+    border-left: 2px solid ;
+}
+
+th,td {
+    padding: 5px 10px;
+    text-align: center;
+}
